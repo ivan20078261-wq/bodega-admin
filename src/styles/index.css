@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-slate-700;
+  }
+  
+  body {
+    @apply bg-admin-darker text-slate-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Botones Admin */
+  .btn-admin-primary {
+    @apply bg-gradient-to-r from-admin-primary to-admin-secondary hover:from-admin-primary/90 hover:to-admin-secondary/90
+           text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 
+           shadow-lg hover:shadow-glow active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-admin-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-100 border-2 border-slate-600
+           hover:border-admin-primary font-semibold py-3 px-6 rounded-xl transition-all duration-300
+           active:scale-95 disabled:opacity-50;
+  }
+
+  .btn-admin-danger {
+    @apply bg-admin-danger hover:bg-admin-danger/90 text-white font-semibold py-2 px-4 rounded-lg
+           transition-all duration-300 shadow-md hover:shadow-lg active:scale-95;
+  }
+
+  .btn-admin-success {
+    @apply bg-admin-success hover:bg-admin-success/90 text-white font-semibold py-2 px-4 rounded-lg
+           transition-all duration-300 shadow-md hover:shadow-lg active:scale-95;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700
+           hover:border-admin-primary transition-all duration-200 active:scale-95;
+  }
+
+  /* Tarjetas Admin */
+  .card-admin {
+    @apply bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm
+           rounded-2xl shadow-card border border-slate-700/50
+           transition-all duration-300 hover:shadow-card-hover hover:border-slate-600;
+  }
+
+  .card-admin-flat {
+    @apply bg-slate-800/40 backdrop-blur-sm rounded-xl border border-slate-700/30;
+  }
+
+  .card-stat {
+    @apply card-admin p-6 overflow-hidden relative;
+  }
+
+  /* Inputs Admin */
+  .input-admin {
+    @apply w-full px-4 py-3 bg-slate-800/50 border-2 border-slate-700 rounded-xl
+           text-slate-100 placeholder:text-slate-500
+           focus:border-admin-primary focus:ring-2 focus:ring-admin-primary/20
+           outline-none transition-all duration-200;
+  }
+
+  .input-error {
+    @apply border-admin-danger focus:border-admin-danger focus:ring-admin-danger/20;
+  }
+
+  .select-admin {
+    @apply input-admin cursor-pointer;
+  }
+
+  .textarea-admin {
+    @apply input-admin resize-none;
+  }
+
+  /* Navegación lateral */
+  .sidebar {
+    @apply fixed left-0 top-0 bottom-0 w-72 bg-gradient-to-b from-slate-900 via-slate-900 to-admin-dark
+           border-r border-slate-800 shadow-2xl z-40;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200
+           text-slate-400 hover:text-white hover:bg-slate-800;
+  }
+
+  .nav-item-active {
+    @apply bg-gradient-to-r from-admin-primary/20 to-admin-secondary/20 
+           text-white border-l-4 border-admin-primary shadow-glow;
+  }
+
+  /* Badges y Estados */
+  .badge-admin {
+    @apply inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full;
+  }
+
+  .badge-success {
+    @apply bg-admin-success/20 text-admin-success border border-admin-success/30;
+  }
+
+  .badge-warning {
+    @apply bg-admin-warning/20 text-admin-warning border border-admin-warning/30;
+  }
+
+  .badge-danger {
+    @apply bg-admin-danger/20 text-admin-danger border border-admin-danger/30;
+  }
+
+  .badge-info {
+    @apply bg-admin-info/20 text-admin-info border border-admin-info/30;
+  }
+
+  .badge-primary {
+    @apply bg-admin-primary/20 text-admin-primary border border-admin-primary/30;
+  }
+
+  /* Tablas */
+  .table-admin {
+    @apply w-full border-collapse;
+  }
+
+  .table-admin thead {
+    @apply bg-slate-800/50 border-b-2 border-slate-700;
+  }
+
+  .table-admin th {
+    @apply px-6 py-4 text-left text-xs font-bold text-slate-300 uppercase tracking-wider;
+  }
+
+  .table-admin td {
+    @apply px-6 py-4 text-sm text-slate-300 border-b border-slate-800;
+  }
+
+  .table-admin tbody tr {
+    @apply hover:bg-slate-800/30 transition-colors duration-150;
+  }
+
+  /* Skeleton loaders */
+  .skeleton-admin {
+    @apply animate-pulse bg-slate-800 rounded;
+  }
+
+  /* Scrollbar personalizada */
+  .scrollbar-admin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-admin::-webkit-scrollbar-track {
+    @apply bg-slate-900 rounded;
+  }
+
+  .scrollbar-admin::-webkit-scrollbar-thumb {
+    @apply bg-admin-primary/30 rounded hover:bg-admin-primary/50;
+  }
+
+  /* Efectos de brillo */
+  .glow-effect {
+    position: relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899);
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .glow-effect:hover::before {
+    opacity: 0.8;
+  }
+
+  /* Divider con gradiente */
+  .divider-gradient {
+    @apply h-px bg-gradient-to-r from-transparent via-admin-primary to-transparent;
+  }
+
+  /* Título de sección */
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold bg-gradient-to-r from-white via-slate-200 to-slate-400 
+           bg-clip-text text-transparent;
+  }
+
+  /* Panel flotante */
+  .floating-panel {
+    @apply fixed bottom-6 right-6 bg-slate-800 rounded-2xl shadow-2xl border border-slate-700
+           p-4 backdrop-blur-lg z-50;
+  }
+}
+
+@layer utilities {
+  /* Gradientes de texto */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-admin-primary to-admin-secondary bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  /* Bordes con gradiente */
+  .border-gradient {
+    border-image: linear-gradient(to right, #6366f1, #8b5cf6) 1;
+  }
+
+  /* Animación de carga */
+  @keyframes loading {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .loading-gradient {
+    background: linear-gradient(270deg, #6366f1, #8b5cf6, #ec4899);
+    background-size: 400% 400%;
+    animation: loading 3s ease infinite;
+  }
+
+  /* Efecto glassmorphism */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  /* Sombras coloridas */
+  .shadow-admin-primary {
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+  }
+
+  .shadow-admin-success {
+    box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+  }
+
+  .shadow-admin-danger {
+    box-shadow: 0 10px 40px rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* Animaciones personalizadas */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+/* Efecto de partículas de fondo */
+.particles-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Grid de fondo sutil */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
